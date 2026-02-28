@@ -1,0 +1,91 @@
+O Gemini disse
+Fechado! Esquece o CPF então, interpretei errado a sua primeira mensagem.
+
+Como não tem CPF, a dinâmica fica ainda mais simples: o usuário vai apenas digitar os dados (Nome, Propriedade, Data, Lote, etc.) direto nos campos do site e o sistema já devolve os PDFs preenchidos e prontos para download.
+
+Aqui está a versão corrigida e limpa do prompt para você colar no Replit sem confundir a IA de lá:
+
+📋 Versão Atualizada para o Replit:
+Plaintext
+Atue como um Desenvolvedor Python Sênior. Quero criar uma aplicação web usando Streamlit para a interface e PyMuPDF (fitz) para a manipulação de PDFs. 
+
+O objetivo do site é preencher formulários PDF automaticamente baseados nos dados que o usuário digitar na tela. O usuário terá duas opções principais no site: "Casca" (também chamada de Grão) e "Semente". 
+
+Abaixo estão os requisitos do sistema, regras de formatação e o mapeamento exato das coordenadas (x, y) para inserir o texto em cada PDF.
+
+### 1. FLUXO DA APLICAÇÃO
+- O usuário seleciona a opção: [ Casca ] ou [ Semente ].
+- O sistema exibe um formulário com os campos de texto necessários para a opção escolhida.
+- O usuário preenche manualmente os dados (Data, Nome, Lote, etc.).
+- O sistema processa os dados, aplica as regras de formatação de data/hora e gera os PDFs correspondentes preenchidos com base nas coordenadas.
+- O sistema disponibiliza os PDFs preenchidos para download em um arquivo .zip.
+
+### 2. REGRAS DE FORMATAÇÃO DE DADOS (OBRIGATÓRIO)
+- **Data (Dia):** O input de data (ex: 25/10/2023) deve ser quebrado no backend em três variáveis separadas (DD = 25, MM = 10, AAAA = 2023) para serem impressas em coordenadas distintas.
+- **Horas:** O input de hora (ex: 14:30) deve ser quebrado em duas variáveis separadas (Hrs = 14, Minutos = 30) para serem impressas em coordenadas distintas.
+
+### 3. CAMPOS DE INPUT NECESSÁRIOS
+Para a opção CASCA, o formulário deve pedir:
+Data, Horas, Nome do produtor, Propriedade, Motorista, Placa, UF, Lote.
+
+Para a opção SEMENTE, o formulário deve pedir:
+Data, Horas, Nome do produtor, Propriedade, Motorista, Placa, UF, Lote, Numero do campo, Cultivar, Categoria, Formulario.
+
+### 4. LÓGICA DE PDFs POR OPÇÃO
+Se o usuário escolher "CASCA", o sistema deve injetar os dados nestes PDFs:
+1. F_046 - Controle de Coleta ( Casca e semente ).pdf
+2. F_016 - Check List de Inspeção de Veículo ( Casca e semente ).pdf
+3. Formulário de secagem - rev.02 ( Casca ).pdf
+
+Se o usuário escolher "SEMENTE", o sistema deve injetar os dados nestes PDFs:
+1. F_046 - Controle de Coleta ( Casca e semente ).pdf
+2. F_016 - Check List de Inspeção de Veículo ( Casca e semente ).pdf
+3. Formulário Semente ( Semente ).pdf
+4. CHECKLIST PRODUÇÃO - SEMENTES ( Semente ).pdf
+
+### 5. MAPEAMENTO DE COORDENADAS (DICIONÁRIO)
+Use as coordenadas abaixo para posicionar o texto nos respectivos PDFs:
+
+**[ F_046 - Controle de Coleta ( Casca e semente ).pdf ]**
+- DD: x=179.00, y=432.32
+- MM: x=201.00, y=433.32
+- AAAA: x=237.00, y=432.32
+- Hrs: x=290.00, y=434.32
+- Minutos: x=318.00, y=433.32
+- Nome do produtor: x=71.00, y=334.32
+- Propriedade: x=71.00, y=298.32
+- Motorista: x=70.00, y=263.32
+- Placa: x=478.00, y=262.32
+- UF: x=643.00, y=262.32
+- Lote: x=93.00, y=65.32
+
+**[ F_016 - Check List de Inspeção de Veículo ( Casca e semente ).pdf ]**
+- Placa: x=67.00, y=514.32
+- Motorista: x=277.00, y=515.32
+- Produtor: x=593.00, y=514.32
+
+**[ Formulário de secagem - rev.02 ( Casca ).pdf ]**
+- Produtor: x=120.00, y=709.68
+- Propriedade: x=136.00, y=692.68
+- Lote: x=258.00, y=674.68
+
+**[ Formulário Semente ( Semente ).pdf ]**
+- Produtor: x=118.00, y=693.68
+- Propriedade: x=131.00, y=677.68
+- Numero do campo: x=121.00, y=630.68
+- lote: x=230.00, y=661.68
+- Cultivar: x=469.00, y=670.68
+- Categoria: x=476.00, y=631.68
+- Formulario: x=485.00, y=768.68
+
+**[ CHECKLIST PRODUÇÃO - SEMENTES ( Semente ).pdf ]**
+- Lote: x=367.00, y=690.68
+- Produtor: x=104.00, y=663.68
+
+Crie o código completo da aplicação contendo a interface em Streamlit, a lógica de quebra de datas/horas e a função de injeção de texto usando PyMuPDF. Comente o código para facilitar a manutenção. As cordenadas de Y esta transformado em JavaScript (pdf-lib). então cuidado. Na hora de gerar o PDF quero somente imprimir não preciso baixar ele, e quero imprimir todos de uma vez
+
+
+
+
+
+
